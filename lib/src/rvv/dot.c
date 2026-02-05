@@ -10,7 +10,7 @@ float dot_rvv(const float* x, const float* y, size_t n)
 
     for(size_t vl; n > 0; n -= vl, x += vl, y += vl)
     {
-        vl = __riscv_vsetvl_e32m4(n);
+        vl = __riscv_vsetvl_e32m2(n);
 
         vx = __riscv_vle32_v_f32m2(x, vl);
         vy = __riscv_vle32_v_f32m2(y, vl);
