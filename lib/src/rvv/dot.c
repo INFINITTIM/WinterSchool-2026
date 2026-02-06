@@ -2,27 +2,27 @@
 
 float dot_rvv(const float* x, const float* y, size_t n)
 {
-    size_t vlmax = __riscv_vsetvlmax_e32m1();
+    // size_t vlmax = __riscv_vsetvlmax_e32m1();
 
-    float final_res = 0.0f;
-    vfloat32m8_t vx, vy, vmult;
-    vfloat32m1_t vres = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
+    // float final_res = 0.0f;
+    // vfloat32m8_t vx, vy, vmult;
+    // vfloat32m1_t vres = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
 
-    for(size_t vl; n > 0; n -= vl, x += vl, y += vl)
-    {
-        vl = __riscv_vsetvl_e32m8(n);
+    // for(size_t vl; n > 0; n -= vl, x += vl, y += vl)
+    // {
+    //     vl = __riscv_vsetvl_e32m8(n);
 
-        vx = __riscv_vle32_v_f32m8(x, vl);
-        vy = __riscv_vle32_v_f32m8(y, vl);
+    //     vx = __riscv_vle32_v_f32m8(x, vl);
+    //     vy = __riscv_vle32_v_f32m8(y, vl);
 
-        vmult = __riscv_vfmul_vv_f32m8(vx, vy, vl);
+    //     vmult = __riscv_vfmul_vv_f32m8(vx, vy, vl);
         
-        vres = __riscv_vfredosum_vs_f32m8_f32m1(vmult, vres, vl);
-    }
+    //     vres = __riscv_vfredosum_vs_f32m8_f32m1(vmult, vres, vl);
+    // }
 
-    final_res = __riscv_vfmv_f_s_f32m1_f32(vres);
+    // final_res = __riscv_vfmv_f_s_f32m1_f32(vres);
 
-    return final_res;
+    // return final_res;
 
     // size_t vlmax = __riscv_vsetvlmax_e32m1();
 
@@ -78,58 +78,58 @@ float dot_rvv(const float* x, const float* y, size_t n)
 
     // return final_res;
 
-    // size_t vlmax = __riscv_vsetvlmax_e32m1();
+    size_t vlmax = __riscv_vsetvlmax_e32m2();
 
 
-    // float final_res = 0.0f;
+    float final_res = 0.0f;
 
-    // vfloat32m1_t vx, vy;
+    vfloat32m2_t vx, vy;
 
-    // vfloat32m1_t vres = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
-    // vfloat32m1_t vres2 = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
-    // vfloat32m1_t vres3 = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
-    // vfloat32m1_t vres4 = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
+    vfloat32m2_t vres = __riscv_vfmv_v_f_f32m2(0.0f, vlmax);
+    vfloat32m2_t vres2 = __riscv_vfmv_v_f_f32m2(0.0f, vlmax);
+    vfloat32m2_t vres3 = __riscv_vfmv_v_f_f32m2(0.0f, vlmax);
+    vfloat32m2_t vres4 = __riscv_vfmv_v_f_f32m2(0.0f, vlmax);
 
-    // vfloat32m1_t vres_f = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
+    vfloat32m1_t vres_f = __riscv_vfmv_v_f_f32m1(0.0f, vlmax);
 
-    // for(size_t vl; n >= 4 * vlmax; n -= 4 * vlmax, x += 4 * vlmax, y += 4 * vlmax)
-    // {
-    //     vl = vlmax;
+    for(size_t vl; n >= 4 * vlmax; n -= 4 * vlmax, x += 4 * vlmax, y += 4 * vlmax)
+    {
+        vl = vlmax;
 
-    //     vx = __riscv_vle32_v_f32m1(x, vl);
-    //     vy = __riscv_vle32_v_f32m1(y, vl);
-    //     vres = __riscv_vfmacc_vv_f32m1(vres, vx, vy, vl);
+        vx = __riscv_vle32_v_f32m2(x, vl);
+        vy = __riscv_vle32_v_f32m2(y, vl);
+        vres = __riscv_vfmacc_vv_f32m2(vres, vx, vy, vl);
 
-    //     vx = __riscv_vle32_v_f32m1(x + vl, vl);
-    //     vy = __riscv_vle32_v_f32m1(y + vl, vl);
-    //     vres2 =  __riscv_vfmacc_vv_f32m1(vres2, vx, vy, vl);
+        vx = __riscv_vle32_v_f32m2(x + vl, vl);
+        vy = __riscv_vle32_v_f32m2(y + vl, vl);
+        vres2 =  __riscv_vfmacc_vv_f32m2(vres2, vx, vy, vl);
 
-    //     vx = __riscv_vle32_v_f32m1(x + 2*vl, vl);
-    //     vy = __riscv_vle32_v_f32m1(y + 2*vl, vl);
-    //     vres3 =  __riscv_vfmacc_vv_f32m1(vres3, vx, vy, vl);
+        vx = __riscv_vle32_v_f32m2(x + 2*vl, vl);
+        vy = __riscv_vle32_v_f32m2(y + 2*vl, vl);
+        vres3 =  __riscv_vfmacc_vv_f32m2(vres3, vx, vy, vl);
 
-    //     vx = __riscv_vle32_v_f32m1(x + 3*vl, vl);
-    //     vy = __riscv_vle32_v_f32m1(y + 3*vl, vl);
-    //     vres4 =  __riscv_vfmacc_vv_f32m1(vres4, vx, vy, vl);
-    // }
+        vx = __riscv_vle32_v_f32m2(x + 3*vl, vl);
+        vy = __riscv_vle32_v_f32m2(y + 3*vl, vl);
+        vres4 =  __riscv_vfmacc_vv_f32m2(vres4, vx, vy, vl);
+    }
 
-    // vres = __riscv_vfadd_vv_f32m1(vres, vres2, vlmax);
-    // vres = __riscv_vfadd_vv_f32m1(vres, vres3, vlmax);
-    // vres = __riscv_vfadd_vv_f32m1(vres, vres4, vlmax);
+    vres = __riscv_vfadd_vv_f32m2(vres, vres2, vlmax);
+    vres = __riscv_vfadd_vv_f32m2(vres, vres3, vlmax);
+    vres = __riscv_vfadd_vv_f32m2(vres, vres4, vlmax);
 
-    // for(size_t vl; n > 0; n -= vl, x += vl, y += vl)
-    // {
-    //     vl = __riscv_vsetvl_e32m1(n);
+    for(size_t vl; n > 0; n -= vl, x += vl, y += vl)
+    {
+        vl = __riscv_vsetvl_e32m2(n);
 
-    //     vx = __riscv_vle32_v_f32m1(x, vl);
-    //     vy = __riscv_vle32_v_f32m1(y, vl);
+        vx = __riscv_vle32_v_f32m2(x, vl);
+        vy = __riscv_vle32_v_f32m2(y, vl);
 
-    //     vres = __riscv_vfmacc_vv_f32m1(vres, vx, vy, vl);
-    // }
+        vres = __riscv_vfmacc_vv_f32m2(vres, vx, vy, vl);
+    }
 
-    // vres_f = __riscv_vfredosum_vs_f32m1_f32m1(vres, vres_f, vlmax);
+    vres_f = __riscv_vfredosum_vs_f32m2_f32m1(vres, vres_f, vlmax);
 
-    // final_res = __riscv_vfmv_f_s_f32m1_f32(vres_f);
+    final_res = __riscv_vfmv_f_s_f32m1_f32(vres_f);
 
-    // return final_res;
+    return final_res;
 }

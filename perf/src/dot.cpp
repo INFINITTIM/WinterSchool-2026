@@ -56,7 +56,7 @@ int main() {
     // pe.exclude_kernel = 1;
     // long fd = syscall(__NR_perf_event_open, &pe, 0, -1, -1, 0);
     
-    constexpr int small_length = 10000;
+    constexpr int small_length = 2000;
     constexpr int small_iterations = 2;
     bench_dot(small_length, small_iterations);
 

@@ -20,9 +20,9 @@ static inline void bench_alpha_compositing(float alpha, int width, int height, i
     std::vector<uint8_t> background(len, 0);
     std::vector<uint8_t> dst(len, 0);
 
-    prepareImage(foreground.data(), width, height, channels);
-    prepareImage(background.data(), width, height, channels);
-    prepareImage(dst.data(), width, height, channels);
+    //prepareImage(foreground.data(), width, height, channels);
+    //prepareImage(background.data(), width, height, channels);
+    //prepareImage(dst.data(), width, height, channels);
 
     volatile uint64_t start = 0,
                     end = 0,
@@ -44,7 +44,7 @@ static inline void bench_alpha_compositing(float alpha, int width, int height, i
     + std::to_string(height) + " C:" +  std::to_string(channels);
 #elif defined(rvv)
     std::string funcName = std::string{"RVV ALPHA_COMPOSITING with WxHxC - "} + "W:" + std::to_string(width) + " H:" 
-    + std::to_string(height) + " C:" +  std::to_string(channels);
+    + std::to_string(height) + " C :" +  std::to_string(channels);
 #else
 #error "Tested function is not defined"
 #endif
@@ -53,25 +53,25 @@ static inline void bench_alpha_compositing(float alpha, int width, int height, i
 }
 
 int main() {
-    struct perf_event_attr pe = { 0 }; 
-    pe.type = PERF_TYPE_HARDWARE; 
-    pe.size = sizeof pe;
-    pe.config = PERF_COUNT_HW_CPU_CYCLES;
-    pe.disabled = 0;
-    pe.exclude_kernel = 1;
-    long fd = syscall(__NR_perf_event_open, &pe, 0, -1, -1, 0);
+    // struct perf_event_attr pe = { 0 }; 
+    // pe.type = PERF_TYPE_HARDWARE; 
+    // pe.size = sizeof pe;
+    // pe.config = PERF_COUNT_HW_CPU_CYCLES;
+    // pe.disabled = 0;
+    // pe.exclude_kernel = 1;
+    // long fd = syscall(__NR_perf_event_open, &pe, 0, -1, -1, 0);
 
-    bench_alpha_compositing(0.666, 10, 10, 1, 100);
+    // bench_alpha_compositing(0.666, 10, 10, 1, 100);
 
-    bench_alpha_compositing(0.666, 100, 100, 1, 100);
+    // bench_alpha_compositing(0.666, 100, 100, 1, 100);
 
-    bench_alpha_compositing(0.666, 200, 200, 2, 100);
+    bench_alpha_compositing(0.666, 30, 30, 1, 2);
 
-    bench_alpha_compositing(0.666, 500, 500, 2, 100);
+    // bench_alpha_compositing(0.666, 500, 500, 2, 100);
 
-    bench_alpha_compositing(0.666, 1000, 1000, 3, 10);
+    // bench_alpha_compositing(0.666, 1000, 1000, 3, 10);
 
-    bench_alpha_compositing(0.666, 2000, 2000, 3, 10);
+    // bench_alpha_compositing(0.666, 2000, 2000, 3, 10);
 
     return 0;
 }
